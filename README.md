@@ -1,4 +1,4 @@
-# MediNest — Healthcare, Simplified.
+# MediNest — Healthcare.
 
 A full-stack online pharmacy storefront, prescription vault, batch-aware inventory system, and protected admin management dashboard built with **React**, **TypeScript**, **Tailwind CSS**, and **Node.js / Express**.
 
