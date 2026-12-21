@@ -1,0 +1,6 @@
+{
+  "name": "MediNest — Healthcare, Simplified.",
+  "description": "Full-stack online pharmacy storefront, prescription management, batch-aware inventory, order & payment ecosystem, and protected admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

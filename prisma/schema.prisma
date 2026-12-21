@@ -1,0 +1,436 @@
+// MediNest Production PostgreSQL Schema Blueprint (Prisma ORM)
+// Used when deploying MediNest with a managed PostgreSQL instance.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum OrderStatus {
+  PENDING
+  PRESCRIPTION_REVIEW
+  CONFIRMED
+  PROCESSING
+  PACKED
+  SHIPPED
+  DELIVERED
+  PRESCRIPTION_REJECTED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  UPI
+  CARD
+  NET_BANKING
+  WALLET
+  COD
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PrescriptionStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String           @id @default(uuid()) @db.Uuid
+  email        String           @unique
+  passwordHash String
+  role         UserRole         @default(CUSTOMER)
+  isActive     Boolean          @default(true)
+  deletedAt    DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  adminAccount    AdminAccount?
+  customerProfile CustomerProfile?
+  auditLogs       AuditLog[]
+  notifications   Notification[]
+  refreshTokens   RefreshToken[]
+
+  @@index([role])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  tokenHash String   @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AdminAccount {
+  id              String               @id @default(uuid()) @db.Uuid
+  userId          String               @unique @db.Uuid
+  fullName        String
+  employeeCode    String               @unique
+  licenseNumber   String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviews         PrescriptionReview[]
+}
+
+model CustomerProfile {
+  id            String            @id @default(uuid()) @db.Uuid
+  userId        String            @unique @db.Uuid
+  fullName      String
+  phone         String?
+  dateOfBirth   DateTime?
+  loyaltyPoints Int               @default(0)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  addresses     CustomerAddress[]
+  cart          Cart?
+  wishlist      Wishlist?
+  prescriptions Prescription[]
+  orders        Order[]
+  tickets       SupportTicket[]
+}
+
+model CustomerAddress {
+  id            String          @id @default(uuid()) @db.Uuid
+  customerId    String          @db.Uuid
+  label         String
+  recipientName String
+  phone         String
+  line1         String
+  line2         String?
+  city          String
+  state         String
+  postalCode    String
+  isDefault     Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  customer      CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+}
+
+model Category {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Brand {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String    @unique
+  slug        String    @unique
+  country     String?
+  isFeatured  Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Product {
+  id                  String          @id @default(uuid()) @db.Uuid
+  sku                 String          @unique
+  name                String
+  slug                String          @unique
+  genericName         String?
+  description         String
+  composition         String?
+  manufacturer        String
+  packSize            String
+  dosageForm          String?
+  mrp                 Decimal         @db.Decimal(10, 2)
+  discountPercent     Int             @default(0)
+  sellingPrice        Decimal         @db.Decimal(10, 2)
+  rxRequired          Boolean         @default(false)
+  isPopular           Boolean         @default(false)
+  isBestSeller        Boolean         @default(false)
+  isEssential         Boolean         @default(false)
+  minStockThreshold   Int             @default(20)
+  imageUrl            String?
+  isArchived          Boolean         @default(false)
+  deletedAt           DateTime?
+  categoryId          String          @db.Uuid
+  brandId             String          @db.Uuid
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  category            Category        @relation(fields: [categoryId], references: [id])
+  brand               Brand           @relation(fields: [brandId], references: [id])
+  batches             MedicineBatch[]
+  cartItems           CartItem[]
+  wishlistItems       WishlistItem[]
+  orderItems          OrderItem[]
+
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([rxRequired])
+}
+
+model MedicineBatch {
+  id                String                 @id @default(uuid()) @db.Uuid
+  productId         String                 @db.Uuid
+  batchNumber       String
+  manufacturingDate DateTime
+  expiryDate        DateTime
+  purchasePrice     Decimal                @db.Decimal(10, 2)
+  sellingPrice      Decimal                @db.Decimal(10, 2)
+  availableStock    Int
+  reservedStock     Int                    @default(0)
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+
+  product           Product                @relation(fields: [productId], references: [id])
+  transactions      InventoryTransaction[]
+
+  @@unique([productId, batchNumber])
+  @@index([expiryDate])
+}
+
+model InventoryTransaction {
+  id            String        @id @default(uuid()) @db.Uuid
+  batchId       String        @db.Uuid
+  productId     String        @db.Uuid
+  type          String
+  quantityDelta Int
+  balanceAfter  Int
+  reason        String
+  referenceId   String?
+  performedBy   String?
+  createdAt     DateTime      @default(now())
+  batch         MedicineBatch @relation(fields: [batchId], references: [id])
+
+  @@index([batchId])
+  @@index([productId])
+}
+
+model Cart {
+  id         String          @id @default(uuid()) @db.Uuid
+  customerId String          @unique @db.Uuid
+  updatedAt  DateTime        @updatedAt
+  customer   CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  items      CartItem[]
+}
+
+model CartItem {
+  id        String   @id @default(uuid()) @db.Uuid
+  cartId    String   @db.Uuid
+  productId String   @db.Uuid
+  quantity  Int
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@unique([cartId, productId])
+}
+
+model Wishlist {
+  id         String          @id @default(uuid()) @db.Uuid
+  customerId String          @unique @db.Uuid
+  customer   CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  items      WishlistItem[]
+}
+
+model WishlistItem {
+  id         String   @id @default(uuid()) @db.Uuid
+  wishlistId String   @db.Uuid
+  productId  String   @db.Uuid
+  createdAt  DateTime @default(now())
+  wishlist   Wishlist @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
+  product    Product  @relation(fields: [productId], references: [id])
+
+  @@unique([wishlistId, productId])
+}
+
+model Prescription {
+  id              String               @id @default(uuid()) @db.Uuid
+  customerId      String               @db.Uuid
+  fileName        String
+  storageKey      String
+  mimeType        String
+  fileSize        Int
+  doctorName      String?
+  notes           String?
+  status          PrescriptionStatus   @default(PENDING_REVIEW)
+  rejectionReason String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  customer        CustomerProfile      @relation(fields: [customerId], references: [id])
+  reviews         PrescriptionReview[]
+  orders          Order[]
+
+  @@index([customerId])
+  @@index([status])
+}
+
+model PrescriptionReview {
+  id             String             @id @default(uuid()) @db.Uuid
+  prescriptionId String             @db.Uuid
+  adminId        String             @db.Uuid
+  decision       PrescriptionStatus
+  reason         String?
+  notes          String?
+  reviewedAt     DateTime           @default(now())
+
+  prescription   Prescription       @relation(fields: [prescriptionId], references: [id])
+  admin          AdminAccount       @relation(fields: [adminId], references: [id])
+}
+
+model Coupon {
+  id            String    @id @default(uuid()) @db.Uuid
+  code          String    @unique
+  description   String
+  discountType  String
+  discountValue Decimal   @db.Decimal(10, 2)
+  minOrderValue Decimal   @default(0) @db.Decimal(10, 2)
+  maxDiscount   Decimal?  @db.Decimal(10, 2)
+  usageLimit    Int?
+  usedCount     Int       @default(0)
+  expiresAt     DateTime
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Order {
+  id              String          @id @default(uuid()) @db.Uuid
+  orderNumber     String          @unique
+  customerId      String          @db.Uuid
+  prescriptionId  String?         @db.Uuid
+  status          OrderStatus     @default(PENDING)
+  subtotal        Decimal         @db.Decimal(10, 2)
+  discountAmount  Decimal         @default(0) @db.Decimal(10, 2)
+  deliveryFee     Decimal         @default(0) @db.Decimal(10, 2)
+  taxAmount       Decimal         @default(0) @db.Decimal(10, 2)
+  totalAmount     Decimal         @db.Decimal(10, 2)
+  couponCode      String?
+  shippingAddress Json
+  timeline        Json
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  customer        CustomerProfile @relation(fields: [customerId], references: [id])
+  prescription    Prescription?   @relation(fields: [prescriptionId], references: [id])
+  items           OrderItem[]
+  payments        Payment[]
+  invoice         Invoice?
+
+  @@index([customerId])
+  @@index([status])
+}
+
+model OrderItem {
+  id          String  @id @default(uuid()) @db.Uuid
+  orderId     String  @db.Uuid
+  productId   String  @db.Uuid
+  productName String
+  batchNumber String?
+  quantity    Int
+  unitPrice   Decimal @db.Decimal(10, 2)
+  totalPrice  Decimal @db.Decimal(10, 2)
+  rxRequired  Boolean @default(false)
+
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product @relation(fields: [productId], references: [id])
+}
+
+model Payment {
+  id                String        @id @default(uuid()) @db.Uuid
+  orderId           String        @db.Uuid
+  provider          String
+  providerOrderId   String?
+  providerPaymentId String?
+  method            PaymentMethod
+  status            PaymentStatus @default(PENDING)
+  amount            Decimal       @db.Decimal(10, 2)
+  currency          String        @default("INR")
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  order             Order         @relation(fields: [orderId], references: [id])
+  refunds           Refund[]
+}
+
+model Refund {
+  id        String   @id @default(uuid()) @db.Uuid
+  paymentId String   @db.Uuid
+  amount    Decimal  @db.Decimal(10, 2)
+  reason    String
+  status    String   @default("PROCESSED")
+  createdAt DateTime @default(now())
+  payment   Payment  @relation(fields: [paymentId], references: [id])
+}
+
+model Invoice {
+  id            String   @id @default(uuid()) @db.Uuid
+  orderId       String   @unique @db.Uuid
+  invoiceNumber String   @unique
+  issuedAt      DateTime @default(now())
+  taxBreakdown  Json
+  totalAmount   Decimal  @db.Decimal(10, 2)
+  order         Order    @relation(fields: [orderId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SupportTicket {
+  id         String          @id @default(uuid()) @db.Uuid
+  customerId String          @db.Uuid
+  subject    String
+  message    String
+  status     String          @default("OPEN")
+  response   String?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  customer   CustomerProfile @relation(fields: [customerId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String?  @db.Uuid
+  actorRole UserRole?
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+  actor     User?    @relation(fields: [actorId], references: [id])
+
+  @@index([createdAt])
+}
