@@ -18,6 +18,7 @@ import { AdminDashboard } from './views/AdminDashboard';
 import { CatalogView } from './views/CatalogView';
 import { AccountView, OrdersView, PrescriptionsView } from './views/CustomerPortalViews';
 import { HomeView } from './views/HomeView';
+import { LoginPage } from './views/LoginPage';
 import { ProductDetailView } from './views/ProductDetailView';
 
 export default function App() {
@@ -167,6 +168,18 @@ export default function App() {
   }
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  if (!user) {
+    return (
+      <LoginPage
+        onAuthenticated={(signedInUser) => {
+          setUser(signedInUser);
+          setView(signedInUser.role === 'ADMIN' ? 'admin' : 'home');
+          showToast(`Welcome, ${signedInUser.fullName}.`);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#0F172A]">
