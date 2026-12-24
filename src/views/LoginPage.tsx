@@ -23,7 +23,7 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
     email: string;
   } | null>(null);
   const [adminName, setAdminName] = useState('Pharmacy Administrator');
-  const [adminEmail, setAdminEmail] = useState('admin@medinest.health');
+  const [adminEmail, setAdminEmail] = useState('admin@shrirammedical.in');
   const [adminPassword, setAdminPassword] = useState('');
 
   const [error, setError] = useState('');

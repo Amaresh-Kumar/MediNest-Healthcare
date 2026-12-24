@@ -232,7 +232,7 @@ api.get('/auth/admin/status', (_req, res) => {
   res.json({
     needsSetup: !envOverrideActive && !store.adminConfig.claimed,
     envOverrideActive,
-    email: store.adminConfig.email ?? 'admin@medinest.health',
+    email: store.adminConfig.email ?? 'admin@shrirammedical.in',
   });
 });
 
@@ -337,7 +337,7 @@ api.post('/auth/admin/login', authLimiter, (req, res) => {
     }
   }
 
-  const adminEmail = store.adminConfig.email ?? 'admin@medinest.health';
+  const adminEmail = store.adminConfig.email ?? 'admin@shrirammedical.in';
   const adminName = store.adminConfig.fullName ?? 'MediNest Administrator';
   const token = signToken({
     sub: 'admin-root',

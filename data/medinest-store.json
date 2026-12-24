@@ -1,10 +1,10 @@
 {
   "adminConfig": {
     "claimed": true,
-    "email": "admin@medinest.health",
-    "fullName": "Pharmacy Administrator",
-    "passwordHash": "9451c7248786681f41fc908754bd8c6a:a61a43cbca886847bd5b3c256b533aa7ed27208be0c4ea7148178548f267c1761bc382e160a42691102235a9e1d2ee0921224b7f7478d4e92e762d88b86a8c36",
-    "updatedAt": "2026-12-21T10:32:20.839Z"
+    "email": "admin@shrirammedical.in",
+    "fullName": "Shri Ram Pharmacy Admin",
+    "passwordHash": "9ea754e3d52f5840e47677914659b3c6:c3c7ee458183745926cdb7243673fb4a296bc50adeb3aebb396ed76230b7c18fad6931632493b89bf3c7b64d9af1d1f963b35dee87c962fd921c1814caf61065",
+    "updatedAt": "2026-12-24T17:27:00.635Z"
   },
   "users": [
     {
@@ -48,10 +48,10 @@
     },
     {
       "id": "usr-b8fd42e9-039d-4961-aba8-cc7a4ae5af15",
-      "email": "demo.customer@medinest.health",
-      "passwordHash": "3a521132e053d3295e6ffa5ef31891e4:013d96ac1ccea0805183c0a2f29df532c4252c5ff80f5953a6ce17785541692832fe33d8a3399c16fdc94ed12531d80bf8456d6e39348ee437eef580cc4ee83f",
+      "email": "customer@shrirammedical.in",
+      "passwordHash": "5bf53b9debd83ad18fb60d021122ccdc:d92366e5fd1313e45674209186b59c0867508316d1d92ff1323e6d194046c9e44841150556e8d85cda9a30d60435391fb8de4d7e9840a9cecfd0d3f02c2973b0",
       "role": "CUSTOMER",
-      "fullName": "Aarav Sharma",
+      "fullName": "Shri Ram Demo Customer",
       "phone": "+91 98765 43210",
       "isActive": true,
       "loyaltyPoints": 50,

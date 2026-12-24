@@ -151,7 +151,7 @@ export function AdminDashboard({
 }: AdminDashboardProps) {
   const isAdmin = user?.role === 'ADMIN';
   const [adminStatus, setAdminStatus] = useState<{ needsSetup: boolean; envOverrideActive: boolean; email: string } | null>(null);
-  const [authForm, setAuthForm] = useState({ fullName: 'Pharmacy Administrator', email: 'admin@medinest.health', password: '' });
+  const [authForm, setAuthForm] = useState({ fullName: 'Pharmacy Administrator', email: 'admin@shrirammedical.in', password: '' });
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
