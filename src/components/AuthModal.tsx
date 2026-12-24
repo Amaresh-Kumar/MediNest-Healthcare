@@ -50,7 +50,7 @@ export function AuthModal({ initialMode = 'login', onClose, onAuthenticated }: A
         <div className="flex items-start justify-between">
           <div>
             <h2 className="font-display text-xl font-bold text-[#0F172A]">
-              {mode === 'login' ? 'Sign in to MediNest' : 'Create customer account'}
+              {mode === 'login' ? 'Sign in to Shri Ram Medical' : 'Create customer account'}
             </h2>
             <p className="mt-1 text-[13px] text-[#64748B]">
               {mode === 'login'
@@ -169,7 +169,7 @@ export function AuthModal({ initialMode = 'login', onClose, onAuthenticated }: A
           <p className="text-center text-[13px] text-[#64748B]">
             {mode === 'login' ? (
               <>
-                New to MediNest?{' '}
+                New to Shri Ram Medical?{' '}
                 <button
                   type="button"
                   onClick={() => {

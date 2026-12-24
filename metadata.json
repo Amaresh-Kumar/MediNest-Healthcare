@@ -1,6 +1,6 @@
 {
-  "name": "MediNest — Healthcare, Simplified.",
-  "description": "Full-stack online pharmacy storefront, prescription management, batch-aware inventory, order & payment ecosystem, and protected admin dashboard.",
+  "name": "Shri Ram Medical And General Stores",
+  "description": "Shri Ram Medical And General Stores, RS NO 1222, Plot No 36, Ground Floor Shop No 06, Nalband Complex, Halyal Road Opp IDFC Bank, Athani. Phone: 9686200816 | DL No. KA-BG2-299632.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

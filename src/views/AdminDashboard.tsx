@@ -321,8 +321,8 @@ export function AdminDashboard({
           </h1>
           <p className="mt-1.5 text-[13px] leading-relaxed text-[#64748B]">
             {adminStatus?.needsSetup
-              ? 'Claim the initial MediNest administrator password. This one-time setup locks permanently once saved.'
-              : 'Restricted to authorized MediNest pharmacy personnel.'}
+              ? 'Claim the initial Shri Ram Medical administrator password. This one-time setup locks permanently once saved.'
+              : 'Restricted to authorized Shri Ram Medical And General Stores personnel.'}
           </p>
 
           <form onSubmit={handleAdminAuth} className="mt-6 space-y-4">
@@ -538,13 +538,14 @@ export function AdminDashboard({
   });
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F8FAFC]">
+    <div className="bg-mn-canvas min-h-[calc(100vh-4rem)]">
       <div className="mx-auto flex max-w-[1440px] flex-col lg:flex-row">
         {/* Sidebar */}
-        <aside className="w-full border-b border-[#E2E8F0] bg-white p-4 lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:min-h-[calc(100vh-4rem)] no-print">
+        <aside className="w-full border-b border-[#E2E8F0] bg-white/95 p-4 backdrop-blur-xs lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:min-h-[calc(100vh-4rem)] no-print">
           <div className="mb-4 px-2">
-            <p className="font-display text-[14px] font-bold text-[#0F172A]">Admin Console</p>
-            <p className="truncate text-[12px] text-[#64748B]">{user.email}</p>
+            <p className="font-display text-[14px] font-bold text-mn-gradient">Shri Ram Medical</p>
+            <p className="text-[11px] font-medium text-[#475569]">Admin Console · DL No. KA-BG2-299632</p>
+            <p className="mt-0.5 truncate text-[12px] text-[#64748B]">{user.email}</p>
           </div>
           <nav className="flex flex-row gap-1 overflow-x-auto lg:flex-col">
             {sidebarItems.map(({ id, label, Icon }) => (
@@ -552,10 +553,10 @@ export function AdminDashboard({
                 key={id}
                 type="button"
                 onClick={() => setTab(id)}
-                className={`inline-flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium whitespace-nowrap shrink-0 transition-all ${
                   tab === id
-                    ? 'bg-[#F0FDFA] text-[#0F766E]'
-                    : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
+                    ? 'bg-mn-brand text-white shadow-xs'
+                    : 'text-[#475569] hover:bg-gradient-to-r hover:from-[#F0FDFA] hover:to-[#EFF6FF] hover:text-[#0F766E]'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -605,15 +606,21 @@ export function AdminDashboard({
                   { label: 'Low-stock SKUs', value: String(overview.kpis.lowStockCount), alert: overview.kpis.lowStockCount > 0 },
                   { label: 'Expiring batches', value: String(overview.kpis.expiringCount), alert: overview.kpis.expiringCount > 0 },
                 ].map((kpi) => (
-                  <div key={kpi.label} className="rounded-xl border border-[#E2E8F0] bg-white p-5">
-                    <p className="text-[12px] font-medium text-[#64748B]">{kpi.label}</p>
-                    <p
-                      className={`mt-2 font-mono text-2xl font-bold tabular-nums ${
-                        kpi.alert ? 'text-[#D97706]' : 'text-[#0F172A]'
-                      }`}
-                    >
-                      {kpi.value}
-                    </p>
+                  <div
+                    key={kpi.label}
+                    className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs"
+                  >
+                    <div className="border-mn-top-accent h-[3px] w-full" aria-hidden="true" />
+                    <div className="p-5">
+                      <p className="text-[12px] font-medium text-[#64748B]">{kpi.label}</p>
+                      <p
+                        className={`mt-2 font-mono text-2xl font-bold tabular-nums ${
+                          kpi.alert ? 'text-[#D97706]' : 'text-[#0F172A]'
+                        }`}
+                      >
+                        {kpi.value}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -624,11 +631,18 @@ export function AdminDashboard({
                   <div className="mt-4 h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={overview.monthlySales}>
+                        <defs>
+                          <linearGradient id="mnRevenueBar" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#10B981" />
+                            <stop offset="50%" stopColor="#0EA5E9" />
+                            <stop offset="100%" stopColor="#6366F1" />
+                          </linearGradient>
+                        </defs>
                         <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                         <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#64748B' }} />
                         <YAxis tick={{ fontSize: 12, fill: '#64748B' }} />
                         <Tooltip formatter={(val) => formatINR(Number(val))} />
-                        <Bar dataKey="revenue" fill="#0D9488" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="revenue" fill="url(#mnRevenueBar)" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -1008,7 +1022,7 @@ export function AdminDashboard({
                           onClick={async () => {
                             await apiRequest(`/admin/tickets/${t.id}`, {
                               method: 'PATCH',
-                              body: JSON.stringify({ status: 'RESOLVED', response: 'Resolved by MediNest support desk.' }),
+                              body: JSON.stringify({ status: 'RESOLVED', response: 'Resolved by Shri Ram Medical And General Stores support desk.' }),
                             });
                             loadAllAdminData();
                           }}
@@ -1098,7 +1112,7 @@ export function AdminDashboard({
                     type="button"
                     onClick={() =>
                       downloadCSV(
-                        'medinest-orders-report.csv',
+                        'shri-ram-medical-orders-report.csv',
                         orders.map((o) => ({
                           OrderNumber: o.orderNumber,
                           Date: o.createdAt,
@@ -1182,6 +1196,10 @@ export function AdminDashboard({
                 <div>
                   <label className="mb-1 block text-[12px] font-medium text-[#475569]">Drug license #</label>
                   <input value={settings.licenseNumber} onChange={(e) => setSettings({ ...settings, licenseNumber: e.target.value })} className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-[13px]" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block text-[12px] font-medium text-[#475569]">Store address</label>
+                  <textarea rows={2} value={settings.address ?? ''} onChange={(e) => setSettings({ ...settings, address: e.target.value })} className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-[13px]" />
                 </div>
                 <div>
                   <label className="mb-1 block text-[12px] font-medium text-[#475569]">Support email</label>

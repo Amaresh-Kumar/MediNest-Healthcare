@@ -712,15 +712,16 @@ function buildInitialSeed(): StoreSchema {
       },
     ],
     settings: {
-      pharmacyName: 'MediNest Pharmacy Pvt. Ltd.',
-      tagline: 'Healthcare, Simplified.',
+      pharmacyName: 'Shri Ram Medical And General Stores',
+      tagline: 'Trusted Medical & General Pharmacy, Athani.',
+      address: 'RS NO 1222, PLOT NO 36, GROUND FLOOR SHOP NO 06, NALBAND COMPLEX, HALYAL ROAD OPP IDFC BANK, ATHANI',
       supportEmail: 'care@medinest.health',
-      supportPhone: '+91 80 4120 8800',
-      licenseNumber: 'DL-KA-BNG-2026-004821',
+      supportPhone: '9686200816',
+      licenseNumber: 'KA-BG2-299632',
       freeDeliveryThreshold: 499,
       standardDeliveryFee: 49,
       gstPercent: 12,
-      serviceablePincodes: ['560038', '560001', '400050', '400001', '110001', '500033', '600001', '411001'],
+      serviceablePincodes: ['591304', '560038', '560001', '400050', '400001', '110001', '500033', '600001', '411001'],
       expiryAlertDays: 60,
     },
   };
@@ -735,7 +736,15 @@ export function getStore(): StoreSchema {
   if (fs.existsSync(STORE_FILE)) {
     try {
       const raw = fs.readFileSync(STORE_FILE, 'utf8');
-      cachedStore = JSON.parse(raw) as StoreSchema;
+      const loaded = JSON.parse(raw) as StoreSchema;
+      if (!loaded.settings.address) {
+        loaded.settings.address =
+          'RS NO 1222, PLOT NO 36, GROUND FLOOR SHOP NO 06, NALBAND COMPLEX, HALYAL ROAD OPP IDFC BANK, ATHANI';
+      }
+      if (!loaded.settings.serviceablePincodes.includes('591304')) {
+        loaded.settings.serviceablePincodes = ['591304', ...loaded.settings.serviceablePincodes];
+      }
+      cachedStore = loaded;
       return cachedStore;
     } catch (error) {
       console.error('Failed to read store file, re-initializing:', error);

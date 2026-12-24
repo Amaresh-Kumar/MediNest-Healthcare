@@ -57,6 +57,7 @@ app.use(
       if (allowedAppUrl && origin === allowedAppUrl) return callback(null, true);
       if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return callback(null, true);
       if (/\.run\.app$/.test(origin)) return callback(null, true);
+      if (/\.onrender\.com$/.test(origin)) return callback(null, true);
       return callback(null, false);
     },
     credentials: true,
@@ -173,7 +174,7 @@ function generateSlug(name: string): string {
 api.get('/health', (_req, res) => {
   res.json({
     status: 'ok',
-    service: 'MediNest API',
+    service: 'Shri Ram Medical And General Stores API',
     version: '1.0.0',
     timestamp: new Date().toISOString(),
   });
@@ -183,9 +184,9 @@ api.get('/docs.json', (_req, res) => {
   res.json({
     openapi: '3.0.3',
     info: {
-      title: 'MediNest Pharmacy REST API',
+      title: 'Shri Ram Medical And General Stores REST API',
       version: '1.0.0',
-      description: 'Versioned REST API powering the MediNest customer web storefront, mobile clients, and admin dashboard.',
+      description: 'Versioned REST API powering the Shri Ram Medical And General Stores customer storefront, mobile clients, and admin dashboard.',
     },
     servers: [{ url: '/api/v1' }],
     paths: {
@@ -2112,6 +2113,7 @@ admin.put('/settings', async (req: AuthedRequest, res) => {
     .object({
       pharmacyName: z.string().trim().min(2).max(120),
       tagline: z.string().trim().min(2).max(120),
+      address: z.string().trim().min(5).max(300),
       supportEmail: z.string().trim().email(),
       supportPhone: z.string().trim().min(6).max(30),
       licenseNumber: z.string().trim().min(3).max(60),
@@ -2160,7 +2162,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`MediNest full-stack server running on http://0.0.0.0:${PORT}`);
+    console.log(`Shri Ram Medical And General Stores server running on http://0.0.0.0:${PORT}`);
   });
 }
 

@@ -93,14 +93,20 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
   return (
     <div className="grid min-h-screen grid-cols-1 bg-white lg:grid-cols-12">
       {/* Left editorial brand panel */}
-      <div className="relative hidden overflow-hidden bg-[#0F172A] lg:col-span-6 lg:flex lg:flex-col lg:justify-between">
+      <div className="bg-mn-dark relative hidden overflow-hidden lg:col-span-6 lg:flex lg:flex-col lg:justify-between">
         <img
           src={HERO_IMAGE_URL}
-          alt="Modern MediNest clinical pharmacy countertop"
+          alt="Shri Ram Medical And General Stores pharmacy countertop"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
+          className="absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-luminosity"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/50 to-[#0F172A]/30" />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'linear-gradient(145deg, rgba(16,185,129,0.78) 0%, rgba(2,132,199,0.74) 48%, rgba(79,70,229,0.88) 100%)',
+          }}
+        />
 
         <div className="relative z-10 p-10">
           <div className="inline-flex items-center rounded-xl bg-white/95 px-4 py-2 shadow-sm">
@@ -111,17 +117,27 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
         <div className="relative z-10 max-w-lg space-y-6 p-10 text-white">
           <div>
             <p className="text-[13px] font-semibold tracking-wide text-[#5EEAD4]">
-              Healthcare, Simplified.
+              Shri Ram Medical And General Stores
             </p>
             <h1 className="mt-2 font-display text-4xl font-bold leading-tight tracking-tight [text-wrap:balance]">
-              Trusted pharmacy care, right at your doorstep.
+              Trusted pharmacy care in Athani, right at your doorstep.
             </h1>
             <p className="mt-3 text-[15px] leading-relaxed text-[#E2E8F0]">
-              Sign in to browse verified medicines, upload prescriptions securely, track orders, and download itemized GST invoices.
+              Sign in to browse verified medicines, upload prescriptions securely, track orders, and print official Sale Bills.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 border-t border-white/20 pt-6 text-[13px] text-[#E2E8F0]">
+          <div className="space-y-2 rounded-xl border border-white/20 bg-white/10 p-4 text-[13px] text-[#F1F5F9] backdrop-blur-xs">
+            <p className="font-semibold text-white">Store Details</p>
+            <p className="text-[12px] leading-relaxed text-[#E2E8F0]">
+              RS NO 1222, PLOT NO 36, GROUND FLOOR SHOP NO 06, NALBAND COMPLEX, HALYAL ROAD OPP IDFC BANK, ATHANI
+            </p>
+            <p className="font-mono text-[12px] text-[#5EEAD4]">
+              Phone : 9686200816 · DL No. KA-BG2-299632
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 border-t border-white/20 pt-5 text-[13px] text-[#E2E8F0]">
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="h-4 w-4 text-[#5EEAD4] shrink-0" />
               <span>Batch-verified medicines with FEFO expiry rotation</span>
@@ -132,18 +148,23 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
             </div>
             <div className="flex items-center gap-2.5">
               <Truck className="h-4 w-4 text-[#5EEAD4] shrink-0" />
-              <span>Fast doorstep delivery & itemized GST invoices</span>
+              <span>Fast delivery & printable Sale Bills</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Right login card panel */}
-      <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:col-span-6">
-        <div className="mx-auto w-full max-w-md">
+      <div className="bg-mn-hero flex flex-col justify-center px-6 py-12 sm:px-12 lg:col-span-6">
+        <div className="mx-auto w-full max-w-md rounded-2xl border border-white/80 bg-white/95 p-8 shadow-[0_20px_50px_-20px_rgba(8,145,178,0.28)] backdrop-blur-sm">
           <div className="mb-8 lg:hidden">
             <MediNestLogo />
-            <p className="mt-1 text-[13px] font-medium text-[#0D9488]">Healthcare, Simplified.</p>
+            <p className="mt-1.5 text-[11px] leading-snug text-[#475569]">
+              RS NO 1222, Plot No 36, Shop No 06, Nalband Complex, Halyal Road Opp IDFC Bank, Athani
+            </p>
+            <p className="mt-0.5 font-mono text-[11px] font-medium text-[#0D9488]">
+              Phone : 9686200816 · DL No. KA-BG2-299632
+            </p>
           </div>
 
           <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A]">
@@ -161,7 +182,7 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
                 ? 'Claim your one-time administrator password to lock in access.'
                 : 'Authorized pharmacy personnel portal.'
               : customerMode === 'login'
-                ? 'Sign in to access the MediNest pharmacy storefront.'
+                ? 'Sign in to access Shri Ram Medical And General Stores.'
                 : 'Register as a customer to order medicines and upload prescriptions.'}
           </p>
 
@@ -271,7 +292,7 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full cursor-pointer rounded-lg bg-[#0D9488] py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0F766E] disabled:opacity-60"
+                className="bg-mn-brand w-full cursor-pointer rounded-lg py-2.5 text-[14px] font-semibold text-white shadow-sm transition-all hover:shadow-md disabled:opacity-60"
               >
                 {submitting
                   ? 'Please wait…'
@@ -283,7 +304,7 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
               <p className="text-center text-[13px] text-[#64748B]">
                 {customerMode === 'login' ? (
                   <>
-                    New to MediNest?{' '}
+                    New to Shri Ram Medical?{' '}
                     <button
                       type="button"
                       onClick={() => {
@@ -369,7 +390,7 @@ export function LoginPage({ onAuthenticated }: LoginPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full cursor-pointer rounded-lg bg-[#0F172A] py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#1E293B] disabled:opacity-60"
+                className="bg-mn-dark w-full cursor-pointer rounded-lg py-2.5 text-[14px] font-semibold text-white shadow-sm transition-opacity hover:opacity-95 disabled:opacity-60"
               >
                 {submitting
                   ? 'Verifying…'

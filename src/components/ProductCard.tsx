@@ -23,9 +23,9 @@ export function ProductCard({
   onToggleWishlist,
 }: ProductCardProps) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/80 bg-white/95 backdrop-blur-xs shadow-[0_8px_24px_-14px_rgba(79,70,229,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#818CF8] hover:shadow-[0_14px_30px_-10px_rgba(79,70,229,0.34)]">
       {/* Uniform 4:3 product image slot */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F8FAFC]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#CCFBF1] via-[#E0F2FE] to-[#E0E7FF]">
         <button
           type="button"
           onClick={() => onViewProduct(product)}
@@ -63,7 +63,7 @@ export function ProductCard({
           onClick={() => onViewProduct(product)}
           className="mt-1.5 text-left cursor-pointer focus:outline-none"
         >
-          <h3 className="font-display text-[15px] font-semibold leading-snug text-[#0F172A] line-clamp-2 group-hover:text-[#0D9488] transition-colors">
+          <h3 className="font-display text-[15px] font-semibold leading-snug text-[#0F172A] line-clamp-2 group-hover:text-[#0891B2] transition-colors">
             {product.name}
           </h3>
         </button>
@@ -94,14 +94,14 @@ export function ProductCard({
               )}
             </div>
             {product.discountPercent > 0 && (
-              <p className="text-[11px] font-medium text-[#0D9488] tabular-nums">
+              <p className="text-[11px] font-semibold text-mn-gradient tabular-nums">
                 Save {product.discountPercent}%
               </p>
             )}
           </div>
 
           {cartQuantity > 0 ? (
-            <div className="inline-flex items-center rounded-lg border border-[#0D9488] bg-[#F0FDFA]">
+            <div className="inline-flex items-center rounded-lg border border-[#0891B2] bg-gradient-to-r from-[#F0FDFA] to-[#EFF6FF]">
               <button
                 type="button"
                 onClick={() => onUpdateQuantity(product.id, cartQuantity - 1)}
@@ -117,7 +117,7 @@ export function ProductCard({
                 type="button"
                 onClick={() => onUpdateQuantity(product.id, cartQuantity + 1)}
                 disabled={cartQuantity >= product.availableStock}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center text-[#0F766E] hover:bg-[#CCFBF1] disabled:opacity-40 rounded-r-lg transition-colors"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center text-[#0E7490] hover:bg-[#DBEAFE] disabled:opacity-40 rounded-r-lg transition-colors"
                 aria-label="Increase quantity"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export function ProductCard({
               type="button"
               disabled={!product.inStock}
               onClick={() => onAddToCart(product)}
-              className="cursor-pointer rounded-lg border border-[#0D9488] bg-white px-4 py-1.5 text-[13px] font-semibold text-[#0D9488] transition-colors hover:bg-[#0D9488] hover:text-white disabled:cursor-not-allowed disabled:border-[#CBD5E1] disabled:text-[#94A3B8] whitespace-nowrap shrink-0"
+              className="bg-mn-brand cursor-pointer rounded-lg px-4 py-1.5 text-[13px] font-semibold text-white shadow-xs transition-all hover:shadow-md disabled:cursor-not-allowed disabled:bg-none disabled:bg-[#E2E8F0] disabled:text-[#94A3B8] whitespace-nowrap shrink-0"
             >
               Add
             </button>

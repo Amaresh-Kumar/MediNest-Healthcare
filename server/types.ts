@@ -278,6 +278,7 @@ export interface AuditLogRecord {
 export interface AppSettings {
   pharmacyName: string;
   tagline: string;
+  address: string;
   supportEmail: string;
   supportPhone: string;
   licenseNumber: string;

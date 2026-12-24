@@ -1314,15 +1314,16 @@
     }
   ],
   "settings": {
-    "pharmacyName": "MediNest Pharmacy Pvt. Ltd.",
-    "tagline": "Healthcare, Simplified.",
+    "pharmacyName": "Shri Ram Medical And General Stores",
+    "tagline": "Trusted Medical & General Pharmacy, Athani.",
     "supportEmail": "care@medinest.health",
-    "supportPhone": "+91 80 4120 8800",
-    "licenseNumber": "DL-KA-BNG-2026-004821",
+    "supportPhone": "9686200816",
+    "licenseNumber": "KA-BG2-299632",
     "freeDeliveryThreshold": 499,
     "standardDeliveryFee": 49,
     "gstPercent": 12,
     "serviceablePincodes": [
+      "591304",
       "560038",
       "560001",
       "400050",
@@ -1332,6 +1333,7 @@
       "600001",
       "411001"
     ],
-    "expiryAlertDays": 60
+    "expiryAlertDays": 60,
+    "address": "RS NO 1222, PLOT NO 36, GROUND FLOOR SHOP NO 06, NALBAND COMPLEX, HALYAL ROAD OPP IDFC BANK, ATHANI"
   }
 }

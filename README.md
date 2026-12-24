@@ -1,6 +1,13 @@
-# MediNest — Healthcare.
+# Shri Ram Medical And General Stores
 
-A full-stack online pharmacy storefront, prescription vault, batch-aware inventory system, and protected admin management dashboard built with **React**, **TypeScript**, **Tailwind CSS**, and **Node.js / Express**.
+A full-stack online pharmacy storefront, prescription vault, batch-aware inventory system, Sale Bill / GST invoicing, and protected admin management dashboard built with **React**, **TypeScript**, **Tailwind CSS**, and **Node.js / Express**.
+
+## Store Details
+
+- **Name:** Shri Ram Medical And General Stores
+- **Address:** RS NO 1222, PLOT NO 36, GROUND FLOOR SHOP NO 06, NALBAND COMPLEX, HALYAL ROAD OPP IDFC BANK, ATHANI
+- **Phone:** 9686200816
+- **DL No.:** KA-BG2-299632
 
 ---
 
@@ -135,4 +142,4 @@ npm start
 
 ## License
 
-Private client project — © 2026 MediNest Pharmacy Pvt. Ltd.
+Private client project — © 2026 Shri Ram Medical And General Stores, Athani.

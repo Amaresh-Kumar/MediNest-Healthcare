@@ -6,6 +6,7 @@ import {
   Copy,
   FileUp,
   MapPin,
+  Phone,
   Search,
   ShieldCheck,
   Tag,
@@ -79,15 +80,15 @@ const FAQS = [
   },
   {
     q: 'Are medicine batches and expiry dates tracked?',
-    a: 'Yes. MediNest uses batch-aware FEFO (First-Expiring, First-Out) inventory allocation so orders are fulfilled strictly from valid, unexpired stock.',
+    a: 'Yes. Shri Ram Medical And General Stores uses batch-aware FEFO (First-Expiring, First-Out) inventory allocation so orders are fulfilled strictly from valid, unexpired stock.',
   },
   {
     q: 'What payment methods are supported?',
-    a: 'MediNest supports UPI, credit/debit cards, net banking, supported wallets through Razorpay, and Cash on Delivery (COD).',
+    a: 'We support UPI, credit/debit cards, net banking, supported wallets through Razorpay, and Cash on Delivery (COD).',
   },
   {
     q: 'Can I download GST tax invoices for my orders?',
-    a: 'Every order generates an itemized GST invoice including batch numbers, license details, and tax breakdown, ready to print or save as PDF.',
+    a: 'Every order generates an official Sale Bill / itemized GST invoice including batch numbers, license details (DL No. KA-BG2-299632), and tax breakdown, ready to print or save as PDF.',
   },
 ];
 
@@ -151,50 +152,50 @@ export function HomeView({
       title: 'Medicine',
       subtitle: 'Save up to 18%',
       imageKey: 'rx_capsule',
-      tint: 'bg-[#F0FDFA]',
+      tint: 'bg-gradient-to-br from-[#CCFBF1] to-[#E0F2FE]',
       onClick: onOpenShop,
     },
     {
       title: 'Health Devices',
       subtitle: 'Home diagnostics',
       imageKey: 'bp_monitor',
-      tint: 'bg-[#EFF6FF]',
+      tint: 'bg-gradient-to-br from-[#DBEAFE] to-[#E0E7FF]',
       onClick: () => onSelectCategory('cat-dev'),
     },
     {
       title: 'Upload Rx',
       subtitle: 'Quick pharmacy desk',
       imageKey: 'rx_tablet',
-      tint: 'bg-[#F0FDF4]',
+      tint: 'bg-gradient-to-br from-[#D1FAE5] to-[#CCFBF1]',
       onClick: onOpenPrescriptions,
     },
     {
       title: 'Vitamins',
       subtitle: 'Daily supplements',
       imageKey: 'vitamins',
-      tint: 'bg-[#FFFBEB]',
+      tint: 'bg-gradient-to-br from-[#FEF3C7] to-[#CCFBF1]',
       onClick: () => onSelectCategory('cat-vit'),
     },
     {
       title: 'Diabetes Care',
       subtitle: 'Strips & essentials',
       imageKey: 'diabetes',
-      tint: 'bg-[#EFF6FF]',
+      tint: 'bg-gradient-to-br from-[#E0F2FE] to-[#DBEAFE]',
       onClick: () => onSelectCategory('cat-dia'),
     },
     {
       title: 'Offers',
       subtitle: 'Active coupons',
       imageKey: 'nutrition',
-      tint: 'bg-[#F0FDFA]',
+      tint: 'bg-gradient-to-br from-[#CFFAFE] to-[#E0E7FF]',
       onClick: () => document.getElementById('offers-section')?.scrollIntoView({ behavior: 'smooth' }),
     },
   ];
 
   return (
-    <div className="bg-white">
+    <div className="bg-transparent">
       {/* Slim Delivery Location & Account Sub-bar */}
-      <div className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
+      <div className="border-b border-white/60 bg-white/55 backdrop-blur-xs">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-6 py-2.5">
           <div className="flex items-center gap-2 text-[13px] text-[#334155]">
             <MapPin className="h-4 w-4 text-[#0D9488] shrink-0" />
@@ -257,19 +258,19 @@ export function HomeView({
       </div>
 
       {/* PharmEasy-style Search-First Hero */}
-      <section className="bg-gradient-to-b from-[#F0FDFA] via-[#F8FAFC] to-white border-b border-[#F1F5F9]">
+      <section className="bg-mn-hero border-b border-[#CCFBF1]">
         <div className="mx-auto max-w-[1280px] px-6 pt-10 pb-12">
           <div className="mx-auto max-w-3xl">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="font-display text-[clamp(1.6rem,3vw,2.15rem)] font-bold tracking-tight text-[#0F172A]">
+              <h1 className="font-display text-[clamp(1.7rem,3.1vw,2.25rem)] font-bold tracking-tight text-mn-gradient">
                 What are you looking for?
               </h1>
               <button
                 type="button"
                 onClick={onOpenPrescriptions}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-[#0D9488] hover:text-[#0F766E] whitespace-nowrap"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-[13px] font-semibold text-[#0F766E] shadow-xs transition-colors hover:bg-white whitespace-nowrap"
               >
-                <FileUp className="h-4 w-4" />
+                <FileUp className="h-4 w-4 text-[#0891B2]" />
                 <span>Order with prescription</span>
               </button>
             </div>
@@ -282,9 +283,9 @@ export function HomeView({
                   setSearchFocused(false);
                   onSearchSubmit();
                 }}
-                className="flex items-center rounded-full border border-[#CBD5E1] bg-white p-1.5 shadow-sm transition-shadow focus-within:border-[#0D9488] focus-within:shadow-md focus-within:ring-4 focus-within:ring-[#0D9488]/10"
+                className="flex items-center rounded-full border border-[#99F6E4] bg-white/95 p-1.5 shadow-[0_10px_30px_-14px_rgba(8,145,178,0.35)] transition-shadow focus-within:border-[#0891B2] focus-within:ring-4 focus-within:ring-[#06B6D4]/15"
               >
-                <Search className="ml-3.5 h-5 w-5 text-[#64748B] shrink-0" />
+                <Search className="ml-3.5 h-5 w-5 text-[#0891B2] shrink-0" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -296,7 +297,7 @@ export function HomeView({
                 />
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-full bg-[#0D9488] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0F766E] whitespace-nowrap shrink-0"
+                  className="bg-mn-brand cursor-pointer rounded-full px-6 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-all hover:shadow-md whitespace-nowrap shrink-0"
                 >
                   Search
                 </button>
@@ -363,9 +364,9 @@ export function HomeView({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {(config?.activeCoupons ?? []).slice(0, 3).map((cpn, idx) => {
             const cardTones = [
-              'bg-[#0D9488] text-white',
-              'bg-[#0F172A] text-white',
-              'bg-[#2563EB] text-white',
+              'bg-gradient-to-br from-[#0D9488] via-[#06B6D4] to-[#0284C7] text-white shadow-[0_14px_30px_-14px_rgba(8,145,178,0.55)]',
+              'bg-gradient-to-br from-[#0F172A] via-[#115E59] to-[#0E7490] text-white shadow-[0_14px_30px_-14px_rgba(15,23,42,0.5)]',
+              'bg-gradient-to-br from-[#2563EB] via-[#4F46E5] to-[#0891B2] text-white shadow-[0_14px_30px_-14px_rgba(37,99,235,0.55)]',
             ];
             return (
               <div
@@ -411,19 +412,19 @@ export function HomeView({
 
       {/* Order with Prescription — 2-column PharmEasy-style workflow card */}
       <section className="mx-auto max-w-[1280px] px-6 pb-12">
-        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#CCFBF1] bg-[#F0FDFA] lg:grid-cols-12">
+        <div className="bg-mn-rx grid grid-cols-1 overflow-hidden rounded-2xl border border-[#99F6E4] shadow-[0_14px_34px_-18px_rgba(13,148,136,0.3)] lg:grid-cols-12">
           <div className="flex flex-col justify-center p-8 lg:col-span-5">
             <h2 className="font-display text-2xl font-bold text-[#0F172A]">
               Order with prescription
             </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-[#475569]">
+            <p className="mt-2 text-[14px] leading-relaxed text-[#334155]">
               Upload a clear photo or PDF of your doctor’s prescription and our licensed pharmacy team handles the rest.
             </p>
             <div className="mt-5">
               <button
                 type="button"
                 onClick={onOpenPrescriptions}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0D9488] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0F766E]"
+                className="bg-mn-brand inline-flex cursor-pointer items-center gap-2 rounded-lg px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-all hover:shadow-md"
               >
                 <FileUp className="h-4 w-4" />
                 <span>Upload prescription</span>
@@ -431,7 +432,7 @@ export function HomeView({
             </div>
           </div>
 
-          <div className="bg-white p-8 lg:col-span-7">
+          <div className="bg-white/90 p-8 backdrop-blur-xs lg:col-span-7">
             <p className="text-[13px] font-semibold text-[#0F172A]">How it works</p>
             <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-3">
               {[
@@ -440,7 +441,7 @@ export function HomeView({
                 { num: '3', title: 'Doorstep delivery', text: 'Batch-tracked medicines ship fast with GST tax invoice.' },
               ].map((step) => (
                 <div key={step.num} className="flex items-start gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] font-mono text-[12px] font-bold text-[#2563EB]">
+                  <span className="bg-mn-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-bold text-white shadow-xs">
                     {step.num}
                   </span>
                   <div>
@@ -455,7 +456,7 @@ export function HomeView({
       </section>
 
       {/* Shop by Categories (visual product thumbnail grid) */}
-      <section id="categories-section" className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-14">
+      <section id="categories-section" className="bg-mn-surface border-y border-[#E2E8F0] py-14">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -543,7 +544,7 @@ export function HomeView({
       </section>
 
       {/* Shop by Health Concerns */}
-      <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-14">
+      <section className="bg-mn-surface border-y border-[#E2E8F0] py-14">
         <div className="mx-auto max-w-[1280px] px-6">
           <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A]">
             Shop by health concern
@@ -604,7 +605,7 @@ export function HomeView({
       </section>
 
       {/* Featured Brands */}
-      <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-12">
+      <section className="bg-mn-canvas border-y border-[#E2E8F0] py-12">
         <div className="mx-auto max-w-[1280px] px-6">
           <h2 className="font-display text-xl font-bold text-[#0F172A]">Featured brands</h2>
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
@@ -620,9 +621,9 @@ export function HomeView({
                   key={b.id}
                   type="button"
                   onClick={() => onSelectBrand(b.id)}
-                  className="group flex cursor-pointer flex-col items-center rounded-xl border border-[#E2E8F0] bg-white p-4 text-center transition-all hover:border-[#0D9488] hover:shadow-sm"
+                  className="group flex cursor-pointer flex-col items-center rounded-xl border border-[#E2E8F0] bg-white/95 p-4 text-center transition-all hover:-translate-y-0.5 hover:border-[#5EEAD4] hover:shadow-md"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F0FDFA] font-display text-[14px] font-bold text-[#0D9488] group-hover:bg-[#0D9488] group-hover:text-white transition-colors">
+                  <span className="bg-mn-brand-soft flex h-11 w-11 items-center justify-center rounded-full font-display text-[14px] font-bold text-[#0F766E] group-hover:bg-[linear-gradient(135deg,#0D9488_0%,#0891B2_52%,#2563EB_100%)] group-hover:text-white transition-all">
                     {initials}
                   </span>
                   <span className="mt-2.5 text-[12px] font-semibold text-[#334155] line-clamp-1">
@@ -685,8 +686,58 @@ export function HomeView({
         </div>
       </section>
 
+      {/* Store Details & Contact */}
+      <section className="mx-auto max-w-[1280px] px-6 pb-14">
+        <div className="bg-mn-surface rounded-2xl border border-[#CCFBF1] p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <p className="text-[12px] font-semibold tracking-wide text-[#0F766E] uppercase">
+                Visit or Contact Our Store
+              </p>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-mn-gradient">
+                {config?.settings.pharmacyName ?? 'Shri Ram Medical And General Stores'}
+              </h2>
+              <p className="flex items-start gap-2 text-[14px] leading-relaxed text-[#334155]">
+                <MapPin className="mt-1 h-4 w-4 text-[#0D9488] shrink-0" />
+                <span>
+                  {config?.settings.address ??
+                    'RS NO 1222, PLOT NO 36, GROUND FLOOR SHOP NO 06, NALBAND COMPLEX, HALYAL ROAD OPP IDFC BANK, ATHANI'}
+                </span>
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:shrink-0">
+              <a
+                href={`tel:${config?.settings.supportPhone ?? '9686200816'}`}
+                className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs transition-colors hover:border-[#0D9488]"
+              >
+                <span className="bg-mn-brand-soft flex h-9 w-9 items-center justify-center rounded-lg text-[#0F766E]">
+                  <Phone className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-medium text-[#64748B]">Phone</p>
+                  <p className="font-mono text-[14px] font-bold text-[#0F172A]">
+                    {config?.settings.supportPhone ?? '9686200816'}
+                  </p>
+                </div>
+              </a>
+              <div className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs">
+                <span className="bg-mn-brand-soft flex h-9 w-9 items-center justify-center rounded-lg text-[#0F766E]">
+                  <ShieldCheck className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-medium text-[#64748B]">Drug License</p>
+                  <p className="font-mono text-[14px] font-bold text-[#0F172A]">
+                    DL No. {config?.settings.licenseNumber ?? 'KA-BG2-299632'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
-      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-14">
+      <section className="border-t border-white/60 bg-mn-surface py-14">
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="font-display text-2xl font-bold tracking-tight text-[#0F172A]">
             Frequently asked questions

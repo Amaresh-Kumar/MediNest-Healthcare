@@ -33,6 +33,73 @@
   }
 }
 
+/* Shri Ram Medical And General Stores signature vibrant gradient system */
+.bg-mn-brand {
+  background-image: linear-gradient(135deg, #0D9488 0%, #0EA5E9 48%, #6366F1 100%);
+}
+
+.bg-mn-brand:hover {
+  background-image: linear-gradient(135deg, #0F766E 0%, #0284C7 48%, #4F46E5 100%);
+}
+
+.bg-mn-brand-soft {
+  background-image: linear-gradient(135deg, #99F6E4 0%, #BAE6FD 50%, #C7D2FE 100%);
+}
+
+.bg-mn-header {
+  background-image: linear-gradient(90deg, #0F766E 0%, #0284C7 50%, #4F46E5 100%);
+}
+
+.bg-mn-footer {
+  background-image: linear-gradient(135deg, #0F172A 0%, #0F766E 45%, #312E81 100%);
+}
+
+.bg-mn-page {
+  background-color: #E0F2FE;
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(20, 184, 166, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 92% 20%, rgba(99, 102, 241, 0.25) 0%, transparent 42%),
+    radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+    linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 36%, #E0E7FF 72%, #F3E8FF 100%);
+  background-attachment: fixed;
+}
+
+.bg-mn-hero {
+  background-color: #99F6E4;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.42) 0%, transparent 46%),
+    radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 55% 95%, rgba(99, 102, 241, 0.34) 0%, transparent 50%),
+    linear-gradient(125deg, #99F6E4 0%, #BAE6FD 44%, #C7D2FE 78%, #DDD6FE 100%);
+}
+
+.bg-mn-surface {
+  background-image: linear-gradient(135deg, rgba(204, 251, 241, 0.72) 0%, rgba(224, 242, 254, 0.78) 50%, rgba(224, 231, 255, 0.78) 100%);
+}
+
+.bg-mn-canvas {
+  background-image: linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 40%, #E0E7FF 75%, #F3E8FF 100%);
+}
+
+.bg-mn-dark {
+  background-image: linear-gradient(135deg, #0F172A 0%, #0D9488 45%, #4F46E5 100%);
+}
+
+.bg-mn-rx {
+  background-image: linear-gradient(125deg, #5EEAD4 0%, #7DD3FC 48%, #A5B4FC 100%);
+}
+
+.text-mn-gradient {
+  background-image: linear-gradient(120deg, #0F766E 0%, #0284C7 48%, #4F46E5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.border-mn-top-accent {
+  background-image: linear-gradient(90deg, #10B981 0%, #06B6D4 35%, #3B82F6 68%, #8B5CF6 100%);
+}
+
 /* Smooth print styles for invoices and admin PDF reports */
 @media print {
   .no-print {

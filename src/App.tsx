@@ -182,7 +182,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0F172A]">
+    <div className="bg-mn-page flex min-h-screen flex-col text-[#0F172A]">
       <Header
         activeView={view}
         onNavigate={(next) => {
@@ -322,28 +322,36 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Footer */}
+      {/* Gradient Footer */}
       {view !== 'admin' && (
-        <footer className="border-t border-[#E2E8F0] bg-white no-print">
+        <footer className="bg-mn-footer text-white no-print">
+          <div className="border-mn-top-accent h-[3px] w-full" aria-hidden="true" />
           <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-6 py-12 md:flex-row md:items-start md:justify-between">
             <div className="max-w-sm">
-              <MediNestLogo />
-              <p className="mt-3 text-[13px] leading-relaxed text-[#64748B]">
-                Healthcare, Simplified. Licensed online pharmacy with batch-tracked inventory, secure prescription handling, and itemized GST invoicing.
+              <MediNestLogo inverted />
+              <p className="mt-3 text-[13px] font-semibold text-white">
+                {config?.settings.pharmacyName ?? 'Shri Ram Medical And General Stores'}
               </p>
-              <p className="mt-2 font-mono text-[11px] text-[#94A3B8]">
-                License: {config?.settings.licenseNumber ?? 'DL-KA-BNG-2026-004821'}
+              <p className="mt-1 text-[12px] leading-relaxed text-[#CBD5E1]">
+                {config?.settings.address ??
+                  'RS NO 1222, PLOT NO 36, GROUND FLOOR SHOP NO 06, NALBAND COMPLEX, HALYAL ROAD OPP IDFC BANK, ATHANI'}
+              </p>
+              <p className="mt-2 font-mono text-[11px] text-[#5EEAD4]">
+                Phone : {config?.settings.supportPhone ?? '9686200816'}
+              </p>
+              <p className="mt-0.5 font-mono text-[11px] text-[#BAE6FD]">
+                DL No. {config?.settings.licenseNumber ?? 'KA-BG2-299632'}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-10 text-[13px] sm:grid-cols-4">
               <div className="space-y-2">
-                <p className="font-semibold text-[#0F172A]">Store</p>
-                <button type="button" onClick={() => setView('shop')} className="block cursor-pointer text-[#64748B] hover:text-[#0D9488]">Medicines</button>
-                <button type="button" onClick={() => setView('prescriptions')} className="block cursor-pointer text-[#64748B] hover:text-[#0D9488]">Upload Rx</button>
-                <button type="button" onClick={() => setView('orders')} className="block cursor-pointer text-[#64748B] hover:text-[#0D9488]">Order tracking</button>
+                <p className="font-semibold text-white">Store</p>
+                <button type="button" onClick={() => setView('shop')} className="block cursor-pointer text-[#CBD5E1] hover:text-[#5EEAD4]">Medicines</button>
+                <button type="button" onClick={() => setView('prescriptions')} className="block cursor-pointer text-[#CBD5E1] hover:text-[#5EEAD4]">Upload Rx</button>
+                <button type="button" onClick={() => setView('orders')} className="block cursor-pointer text-[#CBD5E1] hover:text-[#5EEAD4]">Order tracking</button>
               </div>
               <div className="space-y-2">
-                <p className="font-semibold text-[#0F172A]">Categories</p>
+                <p className="font-semibold text-white">Categories</p>
                 {categories.slice(0, 4).map((cat) => (
                   <button
                     key={cat.id}
@@ -354,18 +362,18 @@ export default function App() {
                       setView('shop');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="block cursor-pointer text-left text-[#64748B] hover:text-[#0D9488]"
+                    className="block cursor-pointer text-left text-[#CBD5E1] hover:text-[#5EEAD4]"
                   >
                     {cat.name}
                   </button>
                 ))}
               </div>
               <div className="space-y-2">
-                <p className="font-semibold text-[#0F172A]">Cities served</p>
+                <p className="font-semibold text-white">Cities served</p>
                 {[
+                  { city: 'Athani', pin: '591304' },
                   { city: 'Bengaluru', pin: '560038' },
                   { city: 'Mumbai', pin: '400050' },
-                  { city: 'New Delhi', pin: '110001' },
                   { city: 'Hyderabad', pin: '500033' },
                 ].map((c) => (
                   <button
@@ -377,23 +385,23 @@ export default function App() {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                       showToast(`Delivery PIN set to ${c.pin} (${c.city}).`);
                     }}
-                    className="block cursor-pointer text-left text-[#64748B] hover:text-[#0D9488]"
+                    className="block cursor-pointer text-left text-[#CBD5E1] hover:text-[#5EEAD4]"
                   >
                     {c.city}
                   </button>
                 ))}
               </div>
               <div className="space-y-2">
-                <p className="font-semibold text-[#0F172A]">Support</p>
-                <p className="text-[#64748B]">{config?.settings.supportEmail ?? 'care@medinest.health'}</p>
-                <p className="text-[#64748B]">{config?.settings.supportPhone ?? '+91 80 4120 8800'}</p>
-                <button type="button" onClick={() => setView('admin')} className="block cursor-pointer text-[#64748B] hover:text-[#0D9488]">Admin portal</button>
-                <a href="/api/v1/docs.json" target="_blank" rel="noreferrer" className="block text-[#64748B] hover:text-[#0D9488]">OpenAPI spec</a>
+                <p className="font-semibold text-white">Support</p>
+                <p className="text-[#CBD5E1]">Phone : {config?.settings.supportPhone ?? '9686200816'}</p>
+                <p className="text-[#CBD5E1]">{config?.settings.supportEmail ?? 'care@medinest.health'}</p>
+                <button type="button" onClick={() => setView('admin')} className="block cursor-pointer text-[#CBD5E1] hover:text-[#5EEAD4]">Admin portal</button>
+                <a href="/api/v1/docs.json" target="_blank" rel="noreferrer" className="block text-[#CBD5E1] hover:text-[#5EEAD4]">OpenAPI spec</a>
               </div>
             </div>
           </div>
-          <div className="border-t border-[#F1F5F9] py-4 text-center text-[12px] text-[#94A3B8]">
-            © 2026 MediNest Pharmacy Pvt. Ltd. All rights reserved.
+          <div className="border-t border-white/15 py-4 text-center text-[12px] text-[#CBD5E1]">
+            © 2026 Shri Ram Medical And General Stores, Athani. All rights reserved.
           </div>
         </footer>
       )}

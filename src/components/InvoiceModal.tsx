@@ -14,7 +14,7 @@ export function InvoiceModal({ invoice, pharmacy, onClose }: InvoiceModalProps) 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4 backdrop-blur-xs">
       <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-2xl">
         <div className="mb-6 flex items-center justify-between border-b border-[#E2E8F0] pb-4 no-print">
-          <h2 className="font-display text-lg font-semibold text-[#0F172A]">Tax Invoice</h2>
+          <h2 className="font-display text-lg font-semibold text-[#0F172A]">Sale Bill / Tax Invoice</h2>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -37,26 +37,39 @@ export function InvoiceModal({ invoice, pharmacy, onClose }: InvoiceModalProps) 
 
         {/* Printable Invoice Content */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <MediNestLogo />
-              <p className="mt-2 text-[13px] text-[#475569]">
-                {pharmacy?.pharmacyName ?? 'MediNest Pharmacy Pvt. Ltd.'}
-              </p>
-              <p className="text-[12px] text-[#64748B]">
-                Drug License: <span className="font-mono">{pharmacy?.licenseNumber ?? 'DL-KA-BNG-2026-004821'}</span>
-              </p>
-              <p className="text-[12px] text-[#64748B]">
-                {pharmacy?.supportEmail ?? 'care@medinest.health'} · {pharmacy?.supportPhone ?? '+91 80 4120 8800'}
-              </p>
+          <div className="overflow-hidden rounded-lg border border-[#0F172A]">
+            <div className="border-b border-[#0F172A] bg-[#EFF6FF] px-4 py-1.5 text-right">
+              <span className="font-display text-[14px] font-bold tracking-wider text-[#0F172A]">
+                SALE BILL
+              </span>
             </div>
-            <div className="text-right">
-              <p className="font-mono text-[13px] font-semibold text-[#0F172A]">{invoice.invoiceNumber}</p>
-              <p className="mt-1 text-[12px] text-[#64748B]">Order: {invoice.orderNumber}</p>
-              <p className="text-[12px] text-[#64748B]">Issued: {formatDate(invoice.issuedAt)}</p>
-              <p className="mt-1 text-[12px] font-medium text-[#0F766E]">
-                {invoice.paymentMethod} · {invoice.paymentStatus}
-              </p>
+            <div className="flex flex-wrap items-start justify-between gap-4 p-4">
+              <div className="max-w-md space-y-1">
+                <div className="flex items-center gap-2.5">
+                  <MediNestLogo className="hidden" />
+                  <h3 className="font-display text-[18px] font-bold leading-snug text-[#0F172A]">
+                    {pharmacy?.pharmacyName ?? 'Shri Ram Medical And General Stores'}
+                  </h3>
+                </div>
+                <p className="text-[12px] leading-relaxed text-[#334155]">
+                  {pharmacy?.address ??
+                    'RS NO 1222, PLOT NO 36, GROUND FLOOR SHOP NO 06, NALBAND COMPLEX, HALYAL ROAD OPP IDFC BANK, ATHANI'}
+                </p>
+                <p className="text-[12px] font-medium text-[#0F172A]">
+                  Phone : <span className="font-mono">{pharmacy?.supportPhone ?? '9686200816'}</span>
+                </p>
+                <p className="text-[12px] font-medium text-[#0F172A]">
+                  DL No. <span className="font-mono">{pharmacy?.licenseNumber ?? 'KA-BG2-299632'}</span>
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="font-mono text-[13px] font-semibold text-[#0F172A]">{invoice.invoiceNumber}</p>
+                <p className="mt-1 text-[12px] text-[#64748B]">Order: {invoice.orderNumber}</p>
+                <p className="text-[12px] text-[#64748B]">Issued: {formatDate(invoice.issuedAt)}</p>
+                <p className="mt-1 text-[12px] font-medium text-[#0F766E]">
+                  {invoice.paymentMethod} · {invoice.paymentStatus}
+                </p>
+              </div>
             </div>
           </div>
 

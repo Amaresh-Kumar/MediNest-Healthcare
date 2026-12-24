@@ -42,19 +42,39 @@ export function getCategoryImageKey(slug: string): string {
   return CATEGORY_IMAGE_MAP[slug] ?? 'rx_capsule';
 }
 
-export function MediNestLogo({ className = '' }: { className?: string }) {
+export function MediNestLogo({
+  className = '',
+  inverted = false,
+}: {
+  className?: string;
+  inverted?: boolean;
+}) {
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
       <svg
-        width="28"
-        height="28"
+        width="30"
+        height="30"
         viewBox="0 0 32 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="shrink-0 drop-shadow-xs"
       >
-        <rect width="32" height="32" rx="8" fill="#0D9488" />
+        <defs>
+          <linearGradient id="mnLogoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#10B981" />
+            <stop offset="50%" stopColor="#0EA5E9" />
+            <stop offset="100%" stopColor="#6366F1" />
+          </linearGradient>
+        </defs>
+        <rect
+          width="32"
+          height="32"
+          rx="8"
+          fill={inverted ? 'rgba(255,255,255,0.22)' : 'url(#mnLogoGrad)'}
+          stroke={inverted ? 'rgba(255,255,255,0.55)' : 'none'}
+          strokeWidth={inverted ? '1.2' : '0'}
+        />
         <path
           d="M16 7.5C11.3056 7.5 7.5 11.3056 7.5 16C7.5 20.6944 11.3056 24.5 16 24.5C20.6944 24.5 24.5 20.6944 24.5 16"
           stroke="white"
@@ -68,8 +88,21 @@ export function MediNestLogo({ className = '' }: { className?: string }) {
           strokeLinecap="round"
         />
       </svg>
-      <span className="font-display text-[19px] font-bold tracking-tight text-[#0F172A]">
-        MediNest
+      <span className="flex flex-col leading-none">
+        <span
+          className={`font-display text-[15px] font-bold tracking-tight ${
+            inverted ? 'text-white' : 'text-mn-gradient'
+          }`}
+        >
+          Shri Ram Medical
+        </span>
+        <span
+          className={`mt-0.5 text-[10px] font-semibold tracking-wide ${
+            inverted ? 'text-[#CCFBF1]' : 'text-[#475569]'
+          }`}
+        >
+          And General Stores
+        </span>
       </span>
     </span>
   );
